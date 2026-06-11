@@ -1,98 +1,54 @@
 # Sistema de Reportes Ciudadanos - Flutter
 
-Aplicación móvil desarrollada en Flutter que permite a los ciudadanos reportar incidencias y a Serenazgo gestionarlas en tiempo real mediante una API REST.
+Aplicación móvil desarrollada en Flutter que permite a los ciudadanos reportar incidencias (riñas, alcohol, vandalismo, etc.) y visualizar el seguimiento de sus reportes en tiempo real. También incluye un módulo de Serenazgo para la gestión de incidentes mediante una API REST.
 
-# Tecnologías utilizadas
+La aplicación funciona como cliente del backend desarrollado en NestJS, consumiendo sus endpoints para el registro, consulta y actualización de reportes.
 
-- Flutter
-- Dart
-- HTTP (consumo de API)
-- Flutter Map (mapas)
-- Geolocator (GPS)
-- Geocoding (direcciones)
-- Connectivity Plus (estado de red)
+# Requisitos previos
 
-# Funcionalidades
+Antes de ejecutar el proyecto asegúrate de tener instalado:
 
-## Ciudadano
-- Reportar incidencias (Riña, Alcohol, Vandalismo, etc.)
-- Captura de ubicación GPS automática
-- Visualización de dirección aproximada
-- Simulación de evidencia fotográfica
-- Envío de reportes a la API
+Flutter SDK >= 3.x  
+Dart SDK incluido con Flutter  
 
-## Serenazgo
-- Visualización de reportes en lista
-- Mapa con ubicación de incidentes
-- Cambio de estado:
-  - Pendiente
-  - En Atención
-  - Atendido
-- Visualización de detalle de cada reporte
+# Levantar el proyecto
 
-# Conexión con Backend
+1. Instalar dependencias
+flutter pub get
 
-La aplicación consume una API REST externa desarrollada en NestJS.
+2. Configurar conexión con el backend
 
-Base URL (configurar en services):
-
+En el archivo reporte_service.dart configurar la URL base de la API:
+Para desarrollo local (emulador o misma PC)
 http://localhost:3000
 
-En dispositivos físicos debe cambiarse por la IP del servidor:
-
-http://IP-DE-TU-PC:3000
-
-# Estructura del proyecto
-
-lib/
-├── models/
-│   └── reporte.dart
-├── services/
-│   └── reporte_service.dart
-├── screens/
-│   ├── reportar_screen.dart
-│   ├── mis_reportes_screen.dart
-│   └── serenazgo_screen.dart
-└── main.dart
-
-# Pantallas principales
-
-## Reportar incidencia
-Permite seleccionar tipo de incidente, obtener ubicación GPS y enviar reporte.
-
-## Mis reportes
-Lista los reportes enviados por el usuario con seguimiento de estado.
-
-## Central Serenazgo
-Panel para visualizar todos los reportes en mapa y lista, además de actualizar estados.
-
-# Mapa
-
-El sistema utiliza Flutter Map + OpenStreetMap para mostrar:
-
-- Ubicación de reportes
-- Marcadores por estado:
-  - Pendiente
-  - En Atención
-  - Atendido
-
-# Instalación
-
-git clone https://github.com/CristhianCB-1109/app-reportes-ciudadanos-flutter.git
-cd app-reportes-ciudadanos-flutter
-flutter pub get
+3. Ejecutar la aplicación
 flutter run
 
-# Permisos necesarios
+Funcionalidades
+  Módulo ciudadano
+      Registro de incidencias en tiempo real
+      Captura de ubicación GPS automática
+      Resolución de dirección mediante geocoding
+      Adjuntar evidencia fotográfica (simulada o real)
+      Envío de reportes al backend
+  Módulo de seguimiento
+      Lista de reportes enviados
+      Visualización de estado:
+      Pendiente
+      En Atención
+      Atendido
+      Detalle completo del reporte
+  Módulo Serenazgo
+      Visualización de reportes en mapa
+      Marcadores por ubicación
+      Gestión de estados de reportes
+      Panel de control de incidentes
 
-Android:
-- Ubicación precisa (GPS)
-- Internet
-
-# Flujo del sistema
-
-Flutter App → API REST → Backend NestJS → PostgreSQL
-
-# Autor
-
-Aplicación móvil desarrollada como parte de un sistema de reportes ciudadanos para gestión de incidencias en tiempo real.
+Conexion al Backend:
+Endpoints utilizados:  
+    GET /reportes
+    POST /reportes
+    GET /reportes/usuario/:id
+    PATCH /reportes/:id/estado
+    POST /reportes/imagen
