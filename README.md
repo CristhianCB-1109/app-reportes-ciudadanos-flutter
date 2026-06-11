@@ -52,3 +52,38 @@ Endpoints utilizados:
     GET /reportes/usuario/:id
     PATCH /reportes/:id/estado
     POST /reportes/imagen
+
+
+Configuración de la API en caso de error
+
+Toda la conexión entre Flutter y el backend se maneja desde el servicio:
+
+lib/services/reporte_service.dart
+
+
+Archivo principal a revisar
+
+Si la aplicación no carga datos, no muestra reportes o no conecta con el backend, debes revisar este archivo:
+
+lib/services/reporte_service.dart
+
+
+Qué debes verificar ahí
+
+1. URL del backend
+
+Es la causa más común de error.
+
+static const String baseUrl = "http://localhost:3000";
+
+
+
+2. Verificar endpoints
+
+Asegúrate que coincidan con el backend:
+
+GET /reportes
+
+POST /reportes
+
+PATCH /reportes/:id/estado
